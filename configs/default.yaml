@@ -1,0 +1,52 @@
+# Models
+pose_model: yolo11s-pose.pt     # use yolo11n-pose.pt if it's too slow
+pose_imgsz: 960                 # big input helps with students far from the camera
+person_conf: 0.20               # kept low so the tracker doesn't lose people (new tracks still need 0.4)
+tracker: configs/bytetrack.yaml
+
+phone_enabled: true
+phone_model: yolo11s.pt
+phone_imgsz: 960
+phone_conf: 0.40                # confidence needed to start tracking a new phone
+phone_keep_conf: 0.20           # an already tracked phone is kept down to this
+phone_hold_frames: 15           # keep a phone box this long after it disappears
+
+# Stabilisation
+hold_frames: 15                 # keep showing a person's box if they're missed for a few frames
+box_smooth: 0.5                 # 0 = raw boxes, closer to 1 = smoother
+kp_conf: 0.5                    # ignore keypoints below this confidence
+kp_smooth: 0.6
+
+# Head pose baseline (per student)
+baseline_frames: 30
+baseline_adapt: 0.01            # slowly follow posture changes while the student looks normal
+
+# Rule thresholds
+yaw_thr: 25                     # degrees away from baseline
+down_thr: 0.25                  # pitch increase for "looking down"
+neighbor_ratio: 2.5             # neighbour = within this many box heights sideways
+close_ratio: 0.55               # feet distance below this * box height -> too close
+reach_ratio: 1.3                # wrist further than this * shoulder width -> reaching
+
+# A raw detection only counts if it shows up in vote_ratio of the last vote_sec
+vote_sec: 0.5
+vote_ratio: 0.6
+
+# event: [seconds it has to last, risk points per second]
+events:
+  PEEKING: [0.5, 15]
+  TALKING: [0.5, 20]
+  LOOKING AROUND: [1.0, 4]
+  UNDER DESK: [1.0, 8]
+  TOO CLOSE: [2.0, 4]
+  REACHING: [0.5, 12]
+  PHONE: [0.5, 20]
+
+decay: 1.5                      # risk lost per second when nothing is happening
+review_at: 30
+risk_at: 50
+
+# Someone walking around is probably the invigilator
+auto_examiner: true
+examiner_window_sec: 3.0
+examiner_speed: 0.35            # box heights per second
