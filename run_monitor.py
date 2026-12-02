@@ -1,9 +1,9 @@
 """
 Run the exam monitor on a video file or webcam.
 
-    python run_monitor.py --source exam.mp4
+    python run_monitor.py --source videos/test_exam.mp4
     python run_monitor.py --source 0
-    python run_monitor.py --source exam.mp4 --no-show --examiner 3
+    python run_monitor.py --source videos/test_exam.mp4 --no-show --examiner 3
 
 Left-click a person in the window to mark / unmark them as examiner.
 Press q or Esc to stop.

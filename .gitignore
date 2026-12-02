@@ -31,3 +31,7 @@ Thumbs.db
 
 # run outputs
 outputs/
+
+# keep the sample test video in the repo
+!videos/
+!videos/test_exam.mp4

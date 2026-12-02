@@ -5,6 +5,11 @@ Doesn't need any training: it combines pretrained **YOLO11-Pose** (people + body
 keypoints), **ByteTrack** (stable IDs) and **YOLO11** (phone detection) with a set of
 simple, explainable rules.
 
+![demo](assets/demo.png)
+
+*ID2 is leaning over to look at the next desk (PEEKING, with an arrow showing which way they're looking). ID3 has a phone on the desk.
+ID5 is in REVIEW and the others are normal. The overlay above came from the included test video.*
+
 ## What it detects
 
 | Event | How | Risk / sec |
@@ -39,6 +44,7 @@ Per-frame pose estimates are noisy, so most of the work goes into not raising fa
 ## Project layout
 
 ```
+├── assets/demo.png        # screenshot used in this README
 ├── configs/
 │   ├── default.yaml      # all thresholds and model settings
 │   └── bytetrack.yaml    # tracker settings
@@ -51,6 +57,7 @@ Per-frame pose estimates are noisy, so most of the work goes into not raising fa
 │   ├── scoring.py        # event timers, risk score, status levels
 │   ├── monitor.py        # runs the models and rules on each frame
 │   └── drawing.py        # overlay
+├── videos/test_exam.mp4   # short test clip
 └── run_monitor.py
 ```
 
@@ -59,9 +66,9 @@ Per-frame pose estimates are noisy, so most of the work goes into not raising fa
 ```bash
 pip install -r requirements.txt
 
-python run_monitor.py --source exam.mp4
+python run_monitor.py --source videos/test_exam.mp4
 python run_monitor.py --source 0                          # webcam
-python run_monitor.py --source exam.mp4 --no-show --examiner 3
+python run_monitor.py --source videos/test_exam.mp4 --no-show --examiner 3
 ```
 
 | Option | Description |
